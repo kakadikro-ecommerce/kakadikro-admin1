@@ -1,0 +1,110 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'Alan Sans', sans-serif;
+    @apply font-normal text-base text-body relative z-1;
+    background-color: #F7E6D2;
+    background-image:
+      radial-gradient(ellipse 110% 58% at 50% -8%, #FFF8EE 0%, transparent 56%),
+      radial-gradient(ellipse 55% 36% at 88% 10%, rgba(250, 201, 143, 0.28) 0%, transparent 62%),
+      radial-gradient(ellipse 48% 30% at 12% 16%, rgba(175, 186, 176, 0.2) 0%, transparent 58%),
+      linear-gradient(180deg, #FDECD8 0%, #F6E4CE 48%, #F3DFC6 100%);
+    background-repeat: no-repeat;
+    background-size: cover;
+  }
+}
+
+@layer components {}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .chat-height {
+    @apply h-[calc(100vh_-_8.125rem)] lg:h-[calc(100vh_-_5.625rem)];
+  }
+
+  .inbox-height {
+    @apply h-[calc(100vh_-_8.125rem)] lg:h-[calc(100vh_-_5.625rem)];
+  }
+}
+
+.tableCheckbox:checked~div span {
+  @apply opacity-100;
+}
+
+.tableCheckbox:checked~div {
+  @apply bg-primary border-primary;
+}
+
+.taskCheckbox:checked~.box span {
+  @apply opacity-100;
+}
+
+.taskCheckbox:checked~p {
+  @apply line-through;
+}
+
+.taskCheckbox:checked~.box {
+  @apply bg-primary border-primary;
+}
+
+.dark .taskCheckbox:checked~.box {
+  @apply border-primary;
+}
+
+.custom-input-date::-webkit-calendar-picker-indicator {
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 20px;
+}
+
+[x-cloak] {
+  display: none !important;
+}
+
+.table-scroll-wrapper {
+  -webkit-overflow-scrolling: touch;
+  scrollbar-gutter: stable both-edges;
+}
+
+@media (max-width: 767px) {
+  .table-scroll-wrapper {
+    margin-left: -0.25rem;
+    margin-right: -0.25rem;
+    padding-left: 0.25rem;
+    padding-right: 0.25rem;
+  }
+}
+
+.login-container {
+  font-family: inherit;
+}
+
+.login-container input::placeholder {
+  opacity: 0.6;
+}
+
+.login-container button {
+  letter-spacing: 0.5px;
+  font-weight: 700;
+}
+
+:root {
+  --brand-brown: #7A330F;
+  --brand-brown-dark: #5f2609;
+  --brand-green: #1f7a34;
+  --brand-cream: #F7E6D2;
+  --brand-sky-top: #FDECD8;
+  --brand-sky-mid: #F6E4CE;
+  --font-primary: 'Alan Sans', sans-serif;
+}
